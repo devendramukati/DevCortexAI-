@@ -1,4 +1,8 @@
 
+<p align="center">
+  <img src="public/images/logos/logo.svg" alt="Cortex Agents Logo" width="160"/>
+</p>
+
 # Overview
 
 This guide provides the instructions to build custom application for the data agents you have already built in your Snowflake account. The LLM orchestration, planning, thinking, deep reasoning, and execution of SQL queries, etc. (similar to [ai.snowflake.com](ai.snowflake.com)) is powered by [Snowflake Cortex Agents](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents) via the [REST API](https://docs.snowflake.com/en/user-guide/snowflake-cortex/cortex-agents-rest-api) and the interface is built with TypeScript and Material-UI.
@@ -271,4 +275,4 @@ If you'd like to deploy this app to Snowpark Container Services in your account,
 
 ## Questions
 
-If you have any questions, comments or feedback, please reach out to [Dash DesAI](https://www.linkedin.com/in/dash-desai/).
+If you have any questions, comments or feedback, please reach out to [Devendra Mukati](https://www.linkedin.com/in/devendra-mukati-584651167/).

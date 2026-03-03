@@ -25,7 +25,7 @@ CREATE SERVICE IF NOT EXISTS DASH_SERVICE
   MIN_INSTANCES = 1
   MAX_INSTANCES = 3
   EXTERNAL_ACCESS_INTEGRATIONS = (ALLOW_ALL_INTEGRATION)
-  COMMENT = 'Dash DesAI - Snowflake Cortex Agents Chat Interface';
+  COMMENT = 'DevCortex AI - Snowflake Cortex Agents Chat Interface';
 
 -- Wait a moment for service to initialize
 CALL SYSTEM$WAIT(5);

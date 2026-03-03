@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+
+    <!-- Deep space background -->
+    <radialGradient id="bgR" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#0d1432"/>
+      <stop offset="70%"  stop-color="#070c1f"/>
+      <stop offset="100%" stop-color="#030610"/>
+    </radialGradient>
+
+    <!-- Outer ring aurora -->
+    <radialGradient id="aura" cx="50%" cy="50%" r="50%">
+      <stop offset="55%"  stop-color="#0d1432" stop-opacity="0"/>
+      <stop offset="80%"  stop-color="#38bdf8"  stop-opacity="0.07"/>
+      <stop offset="92%"  stop-color="#c084fc"  stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#22d3ee"  stop-opacity="0.05"/>
+    </radialGradient>
+
+    <!-- Core inner glow -->
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#7dd3fc" stop-opacity="1"/>
+      <stop offset="40%"  stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Arm gradient: cyan tip → indigo base -->
+    <linearGradient id="armN" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%"   stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="armS" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%"   stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="armNE" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%"   stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="armSW" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%"   stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="armNW" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0%"   stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="armSE" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.4"/>
+    </linearGradient>
+
+    <!-- Glassmorphism hex fill -->
+    <linearGradient id="glassHex" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <!-- Neon glow: tight + wide blur -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="3"  result="b1"/>
+      <feGaussianBlur stdDeviation="10" result="b2"/>
+      <feGaussianBlur stdDeviation="22" result="b3"/>
+      <feMerge>
+        <feMergeNode in="b3"/>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Softer glow for nodes -->
+    <filter id="nodeGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="5"  result="b1"/>
+      <feGaussianBlur stdDeviation="14" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Core pulse glow -->
+    <filter id="coreGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="18" result="b1"/>
+      <feGaussianBlur stdDeviation="8"  result="b2"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Clip to circle -->
+    <clipPath id="circle">
+      <circle cx="200" cy="200" r="194"/>
+    </clipPath>
+  </defs>
+
+  <!-- ── BG ──────────────────────────────────────────────── -->
+  <circle cx="200" cy="200" r="200" fill="url(#bgR)"/>
+  <!-- Aurora ring overlay -->
+  <circle cx="200" cy="200" r="200" fill="url(#aura)"/>
+
+  <!-- Outer rim border -->
+  <circle cx="200" cy="200" r="192"
+          fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.18"/>
+  <circle cx="200" cy="200" r="187"
+          fill="none" stroke="#c084fc" stroke-width="0.4" opacity="0.12"/>
+
+  <!-- ── BACKGROUND PARTICLES ──────────────────────────────── -->
+  <g clip-path="url(#circle)" opacity="0.5">
+    <circle cx="80"  cy="75"  r="1.5" fill="#38bdf8"/>
+    <circle cx="310" cy="65"  r="1.0" fill="#c084fc"/>
+    <circle cx="340" cy="140" r="1.8" fill="#22d3ee"/>
+    <circle cx="65"  cy="280" r="1.2" fill="#818cf8"/>
+    <circle cx="330" cy="310" r="1.5" fill="#38bdf8"/>
+    <circle cx="155" cy="355" r="1.0" fill="#c084fc"/>
+    <circle cx="255" cy="50"  r="1.3" fill="#22d3ee"/>
+    <circle cx="360" cy="240" r="1.0" fill="#38bdf8"/>
+    <circle cx="50"  cy="175" r="1.5" fill="#c084fc"/>
+    <circle cx="100" cy="340" r="1.0" fill="#22d3ee"/>
+    <!-- subtle hex grid dots -->
+    <circle cx="140" cy="120" r="0.8" fill="#38bdf8" opacity="0.4"/>
+    <circle cx="260" cy="120" r="0.8" fill="#38bdf8" opacity="0.4"/>
+    <circle cx="200" cy="100" r="0.8" fill="#38bdf8" opacity="0.4"/>
+    <circle cx="140" cy="280" r="0.8" fill="#38bdf8" opacity="0.4"/>
+    <circle cx="260" cy="280" r="0.8" fill="#38bdf8" opacity="0.4"/>
+    <circle cx="200" cy="300" r="0.8" fill="#38bdf8" opacity="0.4"/>
+  </g>
+
+  <!-- ── SNOWFLAKE ──────────────────────────────────────── -->
+  <g transform="translate(200,200)">
+
+    <!-- === 6 MAIN ARMS === -->
+
+    <!-- ARM: North  (0°) -->
+    <rect x="-4" y="-148" width="8" height="148"
+          rx="4" fill="url(#armN)" filter="url(#glow)"/>
+    <!-- ARM: South  (180°) -->
+    <rect x="-4" y="0"    width="8" height="148"
+          rx="4" fill="url(#armS)" filter="url(#glow)"/>
+    <!-- ARM: NE  (60°) -->
+    <g transform="rotate(60)">
+      <rect x="-4" y="-148" width="8" height="148"
+            rx="4" fill="url(#armNE)" filter="url(#glow)"/>
+    </g>
+    <!-- ARM: SW  (240°) -->
+    <g transform="rotate(240)">
+      <rect x="-4" y="-148" width="8" height="148"
+            rx="4" fill="url(#armSW)" filter="url(#glow)"/>
+    </g>
+    <!-- ARM: NW  (300°) -->
+    <g transform="rotate(300)">
+      <rect x="-4" y="-148" width="8" height="148"
+            rx="4" fill="url(#armNW)" filter="url(#glow)"/>
+    </g>
+    <!-- ARM: SE  (120°) -->
+    <g transform="rotate(120)">
+      <rect x="-4" y="-148" width="8" height="148"
+            rx="4" fill="url(#armSE)" filter="url(#glow)"/>
+    </g>
+
+    <!-- === BRANCHES on each arm (mirrored pairs at 55px and 100px) === -->
+    <!-- Cyan pair (N arm) -->
+    <g filter="url(#glow)" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <line x1="0" y1="-55"  x2="-22" y2="-77"/>
+      <line x1="0" y1="-55"  x2=" 22" y2="-77"/>
+      <line x1="0" y1="-100" x2="-18" y2="-118"/>
+      <line x1="0" y1="-100" x2=" 18" y2="-118"/>
+    </g>
+    <!-- Violet pair (NE arm 60°) -->
+    <g transform="rotate(60)" filter="url(#glow)" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <line x1="0" y1="-55"  x2="-22" y2="-77"/>
+      <line x1="0" y1="-55"  x2=" 22" y2="-77"/>
+      <line x1="0" y1="-100" x2="-18" y2="-118"/>
+      <line x1="0" y1="-100" x2=" 18" y2="-118"/>
+    </g>
+    <!-- Teal pair (SE arm 120°) -->
+    <g transform="rotate(120)" filter="url(#glow)" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <line x1="0" y1="-55"  x2="-22" y2="-77"/>
+      <line x1="0" y1="-55"  x2=" 22" y2="-77"/>
+      <line x1="0" y1="-100" x2="-18" y2="-118"/>
+      <line x1="0" y1="-100" x2=" 18" y2="-118"/>
+    </g>
+    <!-- Back arms (S, SW, NW) reuse same rotations -->
+    <g transform="rotate(180)" filter="url(#glow)" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <line x1="0" y1="-55"  x2="-22" y2="-77"/>
+      <line x1="0" y1="-55"  x2=" 22" y2="-77"/>
+      <line x1="0" y1="-100" x2="-18" y2="-118"/>
+      <line x1="0" y1="-100" x2=" 18" y2="-118"/>
+    </g>
+    <g transform="rotate(240)" filter="url(#glow)" stroke="#c084fc" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <line x1="0" y1="-55"  x2="-22" y2="-77"/>
+      <line x1="0" y1="-55"  x2=" 22" y2="-77"/>
+      <line x1="0" y1="-100" x2="-18" y2="-118"/>
+      <line x1="0" y1="-100" x2=" 18" y2="-118"/>
+    </g>
+    <g transform="rotate(300)" filter="url(#glow)" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" fill="none">
+      <line x1="0" y1="-55"  x2="-22" y2="-77"/>
+      <line x1="0" y1="-55"  x2=" 22" y2="-77"/>
+      <line x1="0" y1="-100" x2="-18" y2="-118"/>
+      <line x1="0" y1="-100" x2=" 18" y2="-118"/>
+    </g>
+
+    <!-- === TIP NODES (6 arm ends at ±148) === -->
+    <!-- N / S : cyan -->
+    <circle cy="-148" r="8" fill="#0d1432" stroke="#38bdf8" stroke-width="2" filter="url(#nodeGlow)"/>
+    <circle cy="-148" r="3.5" fill="#7dd3fc" filter="url(#nodeGlow)"/>
+    <circle cy=" 148" r="8" fill="#0d1432" stroke="#38bdf8" stroke-width="2" filter="url(#nodeGlow)"/>
+    <circle cy=" 148" r="3.5" fill="#7dd3fc" filter="url(#nodeGlow)"/>
+    <!-- NE / SW : violet -->
+    <circle cx=" 128.1" cy="-74" r="8" fill="#0d1432" stroke="#c084fc" stroke-width="2" filter="url(#nodeGlow)"/>
+    <circle cx=" 128.1" cy="-74" r="3.5" fill="#e879f9" filter="url(#nodeGlow)"/>
+    <circle cx="-128.1" cy=" 74" r="8" fill="#0d1432" stroke="#c084fc" stroke-width="2" filter="url(#nodeGlow)"/>
+    <circle cx="-128.1" cy=" 74" r="3.5" fill="#e879f9" filter="url(#nodeGlow)"/>
+    <!-- NW / SE : teal -->
+    <circle cx="-128.1" cy="-74" r="8" fill="#0d1432" stroke="#22d3ee" stroke-width="2" filter="url(#nodeGlow)"/>
+    <circle cx="-128.1" cy="-74" r="3.5" fill="#67e8f9" filter="url(#nodeGlow)"/>
+    <circle cx=" 128.1" cy=" 74" r="8" fill="#0d1432" stroke="#22d3ee" stroke-width="2" filter="url(#nodeGlow)"/>
+    <circle cx=" 128.1" cy=" 74" r="3.5" fill="#67e8f9" filter="url(#nodeGlow)"/>
+
+    <!-- === CENTER HEXAGON + AI CORE === -->
+    <!-- Outer hex ring glow -->
+    <polygon points="0,-42 36.4,-21 36.4,21 0,42 -36.4,21 -36.4,-21"
+             fill="url(#glassHex)"
+             stroke="#818cf8" stroke-width="1.2"
+             filter="url(#nodeGlow)" opacity="0.85"/>
+
+    <!-- Inner hex -->
+    <polygon points="0,-27 23.4,-13.5 23.4,13.5 0,27 -23.4,13.5 -23.4,-13.5"
+             fill="#0a0f28"
+             stroke="#38bdf8" stroke-width="1.5"
+             filter="url(#glow)" opacity="0.9"/>
+
+    <!-- Hex circuit tick marks -->
+    <g stroke="#38bdf8" stroke-width="1" opacity="0.6">
+      <line x1="0"     y1="-27" x2="0"     y2="-34"/>
+      <line x1="23.4"  y1="-13.5" x2="29.4"  y2="-17"/>
+      <line x1="23.4"  y1=" 13.5" x2="29.4"  y2=" 17"/>
+      <line x1="0"     y1=" 27" x2="0"     y2=" 34"/>
+      <line x1="-23.4" y1=" 13.5" x2="-29.4" y2=" 17"/>
+      <line x1="-23.4" y1="-13.5" x2="-29.4" y2="-17"/>
+    </g>
+
+    <!-- Core orb -->
+    <circle r="16" fill="#0a0f28" filter="url(#coreGlow)"/>
+    <circle r="16" fill="url(#core)" opacity="0.9" filter="url(#coreGlow)"/>
+    <!-- Inner bright dot -->
+    <circle r="5.5" fill="#e0f2fe" filter="url(#nodeGlow)"/>
+    <circle r="2"   fill="white"/>
+  </g>
+</svg>

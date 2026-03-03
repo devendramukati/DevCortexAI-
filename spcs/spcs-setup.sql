@@ -12,18 +12,18 @@ SET CURRENT_ROLE_NAME = CURRENT_ROLE();
 
 -- Step 1: Create database and schema
 CREATE DATABASE IF NOT EXISTS DASH_SPCS
-  COMMENT = 'Database for Dash DesAI Snowpark Container Services';
+  COMMENT = 'Database for DevCortex AI Snowpark Container Services';
 
 USE DATABASE DASH_SPCS;
 
 CREATE SCHEMA IF NOT EXISTS APPS
-  COMMENT = 'Schema for Dash DesAI application objects';
+  COMMENT = 'Schema for DevCortex AI application objects';
 
 USE SCHEMA APPS;
 
 -- Step 2: Create image repository
 CREATE IMAGE REPOSITORY IF NOT EXISTS DASH_REPO
-  COMMENT = 'Repository for Dash DesAI Docker images';
+  COMMENT = 'Repository for DevCortex AI Docker images';
 
 -- Show repository URL (you'll need this for docker push)
 SHOW IMAGE REPOSITORIES IN SCHEMA;
@@ -35,7 +35,7 @@ CREATE COMPUTE POOL IF NOT EXISTS DASH_POOL
   INSTANCE_FAMILY = CPU_X64_XS
   AUTO_RESUME = TRUE
   AUTO_SUSPEND_SECS = 3600
-  COMMENT = 'Compute pool for Dash DesAI service';
+  COMMENT = 'Compute pool for DevCortex AI service';
 
 -- Check compute pool status (should be ACTIVE or IDLE)
 DESCRIBE COMPUTE POOL DASH_POOL;
@@ -60,7 +60,7 @@ CREATE NETWORK RULE IF NOT EXISTS ALLOW_ALL_RULE
 CREATE EXTERNAL ACCESS INTEGRATION IF NOT EXISTS ALLOW_ALL_INTEGRATION
   ALLOWED_NETWORK_RULES = (ALLOW_ALL_RULE)
   ENABLED = TRUE
-  COMMENT = 'External access integration for Dash DesAI';
+  COMMENT = 'External access integration for DevCortex AI';
 
 -- Grant basic privileges to current role
 GRANT USAGE ON DATABASE DASH_SPCS TO ROLE IDENTIFIER($CURRENT_ROLE_NAME);

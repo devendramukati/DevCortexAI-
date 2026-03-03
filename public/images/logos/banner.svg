@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" width="900" height="220">
+  <defs>
+    <!-- Background gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   style="stop-color:#050d1a"/>
+      <stop offset="60%"  style="stop-color:#0a0e2a"/>
+      <stop offset="100%" style="stop-color:#07111f"/>
+    </linearGradient>
+
+    <!-- Title gradient: icy blue → violet → cyan -->
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   style="stop-color:#38bdf8"/>
+      <stop offset="45%"  style="stop-color:#c084fc"/>
+      <stop offset="100%" style="stop-color:#22d3ee"/>
+    </linearGradient>
+
+    <!-- Neon bottom bar -->
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   style="stop-color:#38bdf8;stop-opacity:0"/>
+      <stop offset="30%"  style="stop-color:#38bdf8"/>
+      <stop offset="70%"  style="stop-color:#c084fc"/>
+      <stop offset="100%" style="stop-color:#22d3ee;stop-opacity:0"/>
+    </linearGradient>
+
+    <!-- Snowflake arm gradient -->
+    <linearGradient id="sfGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   style="stop-color:#38bdf8"/>
+      <stop offset="100%" style="stop-color:#818cf8"/>
+    </linearGradient>
+
+    <!-- Glow filter for snowflake -->
+    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur1"/>
+      <feGaussianBlur stdDeviation="10" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Subtle glow for text -->
+    <filter id="textGlow" x="-10%" y="-40%" width="120%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft outer glow -->
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Clip inner frame -->
+    <clipPath id="frame">
+      <rect width="900" height="220" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- ── Background ─────────────────────────────────────── -->
+  <rect width="900" height="220" fill="url(#bgGrad)" rx="18"/>
+
+  <!-- Grid lines (subtle) -->
+  <g opacity="0.04" stroke="#38bdf8" stroke-width="0.8" clip-path="url(#frame)">
+    <line x1="0"   y1="55"  x2="900" y2="55"/>
+    <line x1="0"   y1="110" x2="900" y2="110"/>
+    <line x1="0"   y1="165" x2="900" y2="165"/>
+    <line x1="180" y1="0"   x2="180" y2="220"/>
+    <line x1="360" y1="0"   x2="360" y2="220"/>
+    <line x1="540" y1="0"   x2="540" y2="220"/>
+    <line x1="720" y1="0"   x2="720" y2="220"/>
+  </g>
+
+  <!-- Floating particles (background depth) -->
+  <circle cx="820" cy="30"  r="1.8" fill="#38bdf8" opacity="0.35"/>
+  <circle cx="860" cy="85"  r="1.2" fill="#c084fc" opacity="0.4"/>
+  <circle cx="840" cy="170" r="2.0" fill="#22d3ee" opacity="0.3"/>
+  <circle cx="870" cy="140" r="1.0" fill="#818cf8" opacity="0.5"/>
+  <circle cx="30"  cy="50"  r="1.5" fill="#c084fc" opacity="0.35"/>
+  <circle cx="18"  cy="160" r="1.2" fill="#38bdf8" opacity="0.3"/>
+  <circle cx="50"  cy="190" r="1.8" fill="#22d3ee" opacity="0.25"/>
+  <circle cx="900" cy="110" r="60"  fill="#38bdf8" opacity="0.025"/>
+  <circle cx="0"   cy="110" r="60"  fill="#c084fc" opacity="0.025"/>
+
+  <!-- Neural connection lines (decorative right side) -->
+  <g opacity="0.18" stroke="#818cf8" stroke-width="0.8">
+    <line x1="790" y1="40"  x2="840" y2="75"/>
+    <line x1="840" y1="75"  x2="875" y2="50"/>
+    <line x1="840" y1="75"  x2="855" y2="130"/>
+    <line x1="855" y1="130" x2="885" y2="155"/>
+    <line x1="855" y1="130" x2="820" y2="165"/>
+    <line x1="820" y1="165" x2="860" y2="190"/>
+    <line x1="790" y1="40"  x2="760" y2="70"/>
+  </g>
+  <g opacity="0.18" stroke="#38bdf8" stroke-width="0.8">
+    <circle cx="790" cy="40"  r="3" fill="#38bdf8"/>
+    <circle cx="840" cy="75"  r="3" fill="#38bdf8"/>
+    <circle cx="875" cy="50"  r="2" fill="#818cf8"/>
+    <circle cx="855" cy="130" r="3" fill="#c084fc"/>
+    <circle cx="885" cy="155" r="2" fill="#818cf8"/>
+    <circle cx="820" cy="165" r="3" fill="#38bdf8"/>
+    <circle cx="860" cy="190" r="2" fill="#22d3ee"/>
+  </g>
+
+  <!-- ── SNOWFLAKE ICON ─────────────────────────────────── -->
+  <g transform="translate(110, 110)" filter="url(#neonGlow)">
+
+    <!-- 6-arm snowflake -->
+    <!-- Arm 0° -->
+    <line x1="0" y1="-68" x2="0" y2="68" stroke="url(#sfGrad)" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Arm 60° -->
+    <line x1="-58.9" y1="-34" x2="58.9" y2="34" stroke="url(#sfGrad)" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Arm 120° -->
+    <line x1="-58.9" y1="34" x2="58.9" y2="-34" stroke="url(#sfGrad)" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Branches on arm 0° (top) -->
+    <line x1="0"  y1="-34" x2="-14" y2="-48" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0"  y1="-34" x2="14"  y2="-48" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <!-- Branches on arm 0° (bottom) -->
+    <line x1="0"  y1="34"  x2="-14" y2="48"  stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="0"  y1="34"  x2="14"  y2="48"  stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Branches on arm 60° (upper-left) -->
+    <line x1="-29.4" y1="-17" x2="-40" y2="-34" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-29.4" y1="-17" x2="-46" y2="-4"  stroke="#818cf8" stroke-width="2" stroke-linecap="round"/>
+    <!-- Branches on arm 60° (lower-right) -->
+    <line x1="29.4"  y1="17"  x2="40"  y2="34"  stroke="#818cf8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="29.4"  y1="17"  x2="46"  y2="4"   stroke="#818cf8" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Branches on arm 120° (upper-right) -->
+    <line x1="29.4"  y1="-17" x2="46"  y2="-4"  stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+    <line x1="29.4"  y1="-17" x2="40"  y2="-34" stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+    <!-- Branches on arm 120° (lower-left) -->
+    <line x1="-29.4" y1="17"  x2="-46" y2="4"   stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-29.4" y1="17"  x2="-40" y2="34"  stroke="#22d3ee" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Arm-tip circles -->
+    <circle cx="0"     cy="-68" r="4" fill="#38bdf8"/>
+    <circle cx="0"     cy="68"  r="4" fill="#38bdf8"/>
+    <circle cx="-58.9" cy="-34" r="4" fill="#818cf8"/>
+    <circle cx="58.9"  cy="34"  r="4" fill="#818cf8"/>
+    <circle cx="-58.9" cy="34"  r="4" fill="#22d3ee"/>
+    <circle cx="58.9"  cy="-34" r="4" fill="#22d3ee"/>
+
+    <!-- Center hex -->
+    <polygon points="0,-13 11.3,-6.5 11.3,6.5 0,13 -11.3,6.5 -11.3,-6.5"
+             fill="#0a0e2a" stroke="#38bdf8" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="5" fill="#38bdf8"/>
+  </g>
+
+  <!-- ── TEXT BLOCK ─────────────────────────────────────── -->
+
+  <!-- ❄ glyph accent before title -->
+  <text x="218" y="88"
+        font-family="'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"
+        font-size="22" opacity="0.6" fill="#38bdf8">❄</text>
+
+  <!-- Main title -->
+  <text x="249" y="92"
+        font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif"
+        font-size="52"
+        font-weight="900"
+        letter-spacing="3"
+        fill="url(#titleGrad)"
+        filter="url(#textGlow)">CORTEX AGENTS</text>
+
+  <!-- Divider line under title -->
+  <rect x="249" y="100" width="580" height="1.5" rx="1" fill="url(#titleGrad)" opacity="0.35"/>
+
+  <!-- Subtitle row -->
+  <text x="252" y="128"
+        font-family="'Segoe UI', 'Inter', Arial, sans-serif"
+        font-size="13"
+        font-weight="400"
+        letter-spacing="7"
+        fill="#94a3b8">POWERED BY SNOWFLAKE AI</text>
+
+  <!-- Badge pills -->
+  <!-- REST API pill -->
+  <rect x="252" y="148" width="84" height="22" rx="11" fill="#38bdf8" opacity="0.12"/>
+  <rect x="252" y="148" width="84" height="22" rx="11" fill="none" stroke="#38bdf8" stroke-width="0.8" opacity="0.5"/>
+  <text x="294" y="163" text-anchor="middle"
+        font-family="'Segoe UI', monospace, sans-serif"
+        font-size="10.5" font-weight="600" letter-spacing="1.5"
+        fill="#38bdf8">REST API</text>
+
+  <!-- React pill -->
+  <rect x="346" y="148" width="62" height="22" rx="11" fill="#c084fc" opacity="0.12"/>
+  <rect x="346" y="148" width="62" height="22" rx="11" fill="none" stroke="#c084fc" stroke-width="0.8" opacity="0.5"/>
+  <text x="377" y="163" text-anchor="middle"
+        font-family="'Segoe UI', sans-serif"
+        font-size="10.5" font-weight="600" letter-spacing="1.5"
+        fill="#c084fc">⚛ REACT</text>
+
+  <!-- TypeScript pill -->
+  <rect x="418" y="148" width="100" height="22" rx="11" fill="#818cf8" opacity="0.12"/>
+  <rect x="418" y="148" width="100" height="22" rx="11" fill="none" stroke="#818cf8" stroke-width="0.8" opacity="0.5"/>
+  <text x="468" y="163" text-anchor="middle"
+        font-family="'Segoe UI', sans-serif"
+        font-size="10.5" font-weight="600" letter-spacing="1.5"
+        fill="#818cf8">TYPESCRIPT</text>
+
+  <!-- Streaming pill -->
+  <rect x="528" y="148" width="95" height="22" rx="11" fill="#22d3ee" opacity="0.12"/>
+  <rect x="528" y="148" width="95" height="22" rx="11" fill="none" stroke="#22d3ee" stroke-width="0.8" opacity="0.5"/>
+  <text x="575.5" y="163" text-anchor="middle"
+        font-family="'Segoe UI', sans-serif"
+        font-size="10.5" font-weight="600" letter-spacing="1.5"
+        fill="#22d3ee">⚡ STREAM</text>
+
+  <!-- Bottom tagline -->
+  <text x="252" y="200"
+        font-family="'Segoe UI', monospace, sans-serif"
+        font-size="11"
+        letter-spacing="1.5"
+        fill="#475569">Build custom AI agent UIs on top of Snowflake Cortex · REST API · React · TypeScript</text>
+
+  <!-- ── Neon border accents ─────────────────────────────── -->
+  <!-- Top hairline -->
+  <rect x="0" y="0" width="900" height="2" rx="1" fill="url(#barGrad)" opacity="0.5"/>
+  <!-- Bottom neon bar -->
+  <rect x="0" y="215" width="900" height="4" rx="2" fill="url(#barGrad)" opacity="0.85"/>
+
+  <!-- Outer frame border -->
+  <rect x="0.5" y="0.5" width="899" height="219" rx="17.5"
+        fill="none" stroke="url(#barGrad)" stroke-width="1" opacity="0.3"/>
+</svg>

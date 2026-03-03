@@ -1,5 +1,5 @@
 /**
- * Material UI Custom Theme for Dash DesAI
+ * Material UI Custom Theme for DevCortex AI
  * Based on the brand colors and design system
  */
 
